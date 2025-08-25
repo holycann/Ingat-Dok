@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Light theme colors - bright, clean design */
+  --background: oklch(0.98 0.01 120);
+  --foreground: oklch(0.15 0.05 200);
+  --card: oklch(0.95 0.02 120);
+  --card-foreground: oklch(0.15 0.05 200);
+  --popover: oklch(0.98 0.01 120);
+  --popover-foreground: oklch(0.15 0.05 200);
+  --primary: oklch(0.6 0.15 120);
+  --primary-foreground: oklch(0.98 0.01 120);
+  --secondary: oklch(0.9 0.02 120);
+  --secondary-foreground: oklch(0.15 0.05 200);
+  --muted: oklch(0.92 0.02 120);
+  --muted-foreground: oklch(0.4 0.02 200);
+  --accent: oklch(0.6 0.15 180);
+  --accent-foreground: oklch(0.98 0.01 120);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0.01 120);
+  --border: oklch(0.85 0.02 120);
+  --input: oklch(0.95 0.02 120);
+  --ring: oklch(0.6 0.15 120 / 0.3);
+  --radius: 0.75rem;
+
+  /* Gradient definitions */
+  --gradient-hero: radial-gradient(
+    ellipse 120% 50% at 50% 0%,
+    oklch(0.6 0.15 120) 0%,
+    oklch(0.5 0.1 240) 30%,
+    oklch(0.98 0.01 120) 100%
+  );
+  --gradient-card: linear-gradient(
+    135deg,
+    oklch(0.15 0.05 200 / 0.05) 0%,
+    oklch(0.15 0.05 200 / 0.02) 50%,
+    oklch(0.15 0.05 200 / 0.01) 100%
+  );
+  --gradient-button: linear-gradient(135deg, oklch(0.6 0.15 120) 0%, oklch(0.65 0.15 60) 50%, oklch(0.6 0.1 180) 100%);
+  --gradient-text: linear-gradient(135deg, oklch(0.6 0.15 120) 0%, oklch(0.6 0.1 180) 100%);
+}
+
+.dark {
+  /* Dark theme colors - sophisticated dark design */
+  --background: oklch(0.145 0.05 200);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.2 0.05 200);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0.05 200);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.7 0.15 120);
+  --primary-foreground: oklch(0.145 0.05 200);
+  --secondary: oklch(0.3 0.02 220);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.25 0.03 210);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.7 0.15 120);
+  --accent-foreground: oklch(0.145 0.05 200);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.3 0.02 220);
+  --input: oklch(0.2 0.05 200);
+  --ring: oklch(0.7 0.15 120 / 0.5);
+
+  /* Dark theme gradients */
+  --gradient-hero: radial-gradient(
+    ellipse 120% 50% at 50% 0%,
+    oklch(0.7 0.15 120) 0%,
+    oklch(0.5 0.1 240) 30%,
+    oklch(0.145 0.05 200) 100%
+  );
+  --gradient-card: linear-gradient(
+    135deg,
+    oklch(0.985 0 0 / 0.1) 0%,
+    oklch(0.985 0 0 / 0.05) 50%,
+    oklch(0.985 0 0 / 0.02) 100%
+  );
+  --gradient-button: linear-gradient(135deg, oklch(0.7 0.15 120) 0%, oklch(0.65 0.15 60) 50%, oklch(0.6 0.1 180) 100%);
+  --gradient-text: linear-gradient(135deg, oklch(0.7 0.15 120) 0%, oklch(0.6 0.1 180) 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: oklch(0.6 0.15 120); /* Green for charts */
+  --color-chart-2: oklch(0.6 0.1 180); /* Cyan for charts */
+  --color-chart-3: oklch(0.5 0.1 240); /* Blue for charts */
+  --color-chart-4: oklch(0.65 0.15 60); /* Yellow-green for charts */
+  --color-chart-5: oklch(0.55 0.2 25); /* Red for charts */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: oklch(0.98 0.01 120); /* Light sidebar */
+  --color-sidebar-foreground: oklch(0.15 0.05 200); /* Dark sidebar text */
+  --color-sidebar-primary: oklch(0.6 0.15 120); /* Green sidebar primary */
+  --color-sidebar-primary-foreground: oklch(0.98 0.01 120); /* Light text on sidebar primary */
+  --color-sidebar-accent: oklch(0.92 0.02 120); /* Light sidebar accent */
+  --color-sidebar-accent-foreground: oklch(0.15 0.05 200); /* Dark text on sidebar accent */
+  --color-sidebar-border: oklch(0.85 0.02 120); /* Light sidebar border */
+  --color-sidebar-ring: oklch(0.6 0.15 120 / 0.3); /* Green sidebar ring */
+
+  /* Added custom font variables for DM Sans */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* Added smooth scrolling and custom scrollbar */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--muted);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+}
+
+/* Added utility classes for gradients and animations */
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-button {
+    background: var(--gradient-button);
+  }
+
+  .gradient-text {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    will-change: opacity, transform;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    will-change: opacity, transform;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out forwards;
+    will-change: opacity, transform;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateZ(0);
+  }
+  50% {
+    transform: translateY(-20px) translateZ(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+}
