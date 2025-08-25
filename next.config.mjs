@@ -105,8 +105,6 @@ const nextConfig = {
 
   // Build Optimization
   productionBrowserSourceMaps: false, // Disable source maps in production
-  optimizeFonts: true, // Optimize font loading
-  swcMinify: true, // Use SWC for minification
 
   // Error Handling
   typescript: {
